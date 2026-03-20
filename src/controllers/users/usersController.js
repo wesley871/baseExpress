@@ -1,3 +1,5 @@
+import { insertUser } from "../../models/usersModels/usersModels.js";
+
 export function usersController(req, res) {
   res.send('respond with a resource');
 }
@@ -16,5 +18,14 @@ export function findUsersById(req, res){
     res.json({
       msg: "Usuário não encontrado"
     })
+  }
+}
+
+export function registerUser(req, res){
+  const { nome, nascimento } = req.body;
+  if(nome && nascimento){
+    const timestamp = new Date(nascimento).toLocaleString('pt-BR');
+    const temp = insertUser(nome, timestamp);
+    res.send("OK");
   }
 }
