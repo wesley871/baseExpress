@@ -60,14 +60,66 @@ export default {
                                 schema: {
                                     type: "object",
                                     properties: {
-                                        error: {
+                                        message: {
+                                            type: "string"
+                                        },
+                                        cause: {
                                             type: "string"
                                         }
-                                    },
-                                    example: {
-                                        error: "Usuário não encontrado"
                                     }
                                 }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/users": {
+            post: {
+                summary: "Cadastro de usuários",
+                description: "Envie no corpo da requisição nome e data de nascimento para cadastrar um novo usuário",
+                tags: ["Usuários"],
+                requestBody: {
+                    content: {
+                        "application/json": {
+                            schema: {
+                                properties: {
+                                    nome: {
+                                        type: "string"
+                                    },
+                                    nascimento: {
+                                        type: "string"
+                                    }
+                                },
+                                example: {
+                                    nome: "Wesley",
+                                    nascimento: "1989-01-02"
+                                }
+                            }
+
+                        }
+                    },
+                },
+                responses: {
+                    201: {
+                        description: "Created",
+                        content: {
+                            "application/json": {
+                                schema: {
+                                    type: "object",
+                                    properties: {
+                                        id: {
+                                            type: "integer"
+                                        },
+                                        nome: {
+                                            type: "string"
+                                        },
+                                        nascimento: {
+                                            type: "string"
+                                        }
+                                    }
+
+                                },
                             }
                         }
                     }

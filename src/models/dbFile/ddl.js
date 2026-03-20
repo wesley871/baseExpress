@@ -8,3 +8,6 @@ import dbSqlite from './dbFile.js';
 // );
 // `);
 
+const query = dbSqlite.prepare('SELECT * FROM user WHERE id = ?;');
+    const response = query.get(299);
+    console.log(response)
